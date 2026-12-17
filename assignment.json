@@ -3,10 +3,19 @@
  "ui": "react",
  "repo": "copilotkit-google-adk-js-react",
  "docBase": "https://docs.copilotkit.ai/google-adk-js/",
- "versions": {},
+ "versions": {
+  "@copilotkit/react-core": "1.93.0",
+  "@copilotkit/runtime": "1.93.0",
+  "@copilotkit/a2ui-renderer": "1.93.0",
+  "@ag-ui/adk-js": "0.0.1",
+  "@ag-ui/client": "1.0.5",
+  "@google/adk": "2.6.0",
+  "next": "16.4.6",
+  "react": "19.3.1"
+ },
  "testedContext": {
   "os": "Microsoft Windows 11 Pro",
-  "packageManager": "npm 11 (Node 26.7.0)"
+  "packageManager": "npm 11 (Node 24.19.0)"
  },
  "pages": [
   {
@@ -18,8 +27,7 @@
    "docPath": "quickstart",
    "reachable": "sidebar",
    "reachableVia": "sidebar: top",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
    "notes": [],
    "links": []
@@ -33,10 +41,13 @@
    "docPath": "prebuilt-components/chat",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Prebuilt Components",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    1
+   ],
+   "notes": [
+    "Issue: \"Not available for ADK JS yet\"; the Code example is empty (imports only)."
+   ],
    "links": []
   },
   {
@@ -48,10 +59,13 @@
    "docPath": "prebuilt-components/sidebar",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Prebuilt Components",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    2
+   ],
+   "notes": [
+    "Issue: \"Not available for ADK JS yet\"; the configuring example is missing (imports only)."
+   ],
    "links": []
   },
   {
@@ -63,10 +77,13 @@
    "docPath": "prebuilt-components/popup",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Prebuilt Components",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    3
+   ],
+   "notes": [
+    "Issue: \"Not available for ADK JS yet\"; the setup example is missing (imports only)."
+   ],
    "links": []
   },
   {
@@ -78,10 +95,11 @@
    "docPath": "prebuilt-components/chat-controls",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Prebuilt Components",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: defaultOpen={false} still starts open under next dev."
+   ],
    "links": []
   },
   {
@@ -93,10 +111,11 @@
    "docPath": "custom-look-and-feel/css",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Custom Look and Feel",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: banner says not available; the generic CSS snippets work."
+   ],
    "links": []
   },
   {
@@ -108,10 +127,11 @@
    "docPath": "custom-look-and-feel/slots",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Custom Look and Feel",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: banner says not available; the generic slot snippets work."
+   ],
    "links": []
   },
   {
@@ -123,8 +143,7 @@
    "docPath": "custom-look-and-feel/markdown",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Custom Look and Feel",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
    "notes": [],
    "links": []
@@ -138,10 +157,13 @@
    "docPath": "custom-look-and-feel/headless-ui",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Custom Look and Feel",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    4
+   ],
+   "notes": [
+    "Issue: \"Not available for ADK JS yet\"; the page shows no code."
+   ],
    "links": []
   },
   {
@@ -153,10 +175,13 @@
    "docPath": "custom-look-and-feel/reasoning-messages",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat › Custom Look and Feel",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    5
+   ],
+   "notes": [
+    "Issue: the ADK JS agent sends no reasoning, so no reasoning card appears; no Gemini setting is given."
+   ],
    "links": []
   },
   {
@@ -168,10 +193,11 @@
    "docPath": "multimodal-attachments",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: agentId \"my-agent\" changed to the Quickstart's my_agent."
+   ],
    "links": []
   },
   {
@@ -183,10 +209,13 @@
    "docPath": "voice",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    6
+   ],
+   "notes": [
+    "Issue: \"Not available for ADK JS yet\"; the page shows no code."
+   ],
    "links": []
   },
   {
@@ -198,10 +227,13 @@
    "docPath": "generative-ui/reasoning",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Chat",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    7
+   ],
+   "notes": [
+    "Issue: page.tsx / reasoning-block.tsx tabs are empty; no reasoning with the ADK JS agent."
+   ],
    "links": []
   },
   {
@@ -213,8 +245,7 @@
    "docPath": "prebuilt-components/copilot-threads-drawer",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Threads",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
    "notes": [],
    "links": []
@@ -228,10 +259,11 @@
    "docPath": "headless-threads",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics › Threads",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: server.ts uses agent / verifyAppSession without defining them."
+   ],
    "links": []
   },
   {
@@ -243,8 +275,7 @@
    "docPath": "frontend-tools",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Basics",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
    "notes": [],
    "links": []
@@ -258,10 +289,13 @@
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Controlled",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    8
+   ],
+   "notes": [
+    "Issue: the useComponent call and the BarChart component are never shown."
+   ],
    "links": []
   },
   {
@@ -273,8 +307,7 @@
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Controlled",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
    "notes": [],
    "links": []
@@ -288,8 +321,7 @@
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Controlled",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
    "notes": [],
    "links": []
@@ -303,10 +335,13 @@
    "docPath": "generative-ui/components",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -318,10 +353,13 @@
    "docPath": "generative-ui/components/surfaces",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › Components and surfaces",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -333,10 +371,13 @@
    "docPath": "generative-ui/components/catalogs",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › Components and surfaces",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -348,10 +389,13 @@
    "docPath": "generative-ui/components/standard-catalog",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › Components and surfaces",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -363,10 +407,13 @@
    "docPath": "generative-ui/components/state-and-actions",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › Components and surfaces",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -378,10 +425,13 @@
    "docPath": "generative-ui/components/theming",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › Components and surfaces",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -393,10 +443,13 @@
    "docPath": "generative-ui/components/transports",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › Components and surfaces",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -408,10 +461,13 @@
    "docPath": "generative-ui/components/markdown-mode",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › Components and surfaces",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -423,10 +479,13 @@
    "docPath": "generative-ui/components/from-a2ui",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › Components and surfaces",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Issue: no ADK JS agent; the ADK adapter never gives the model the UI guide, every render_ui operation is rejected."
+   ],
    "links": []
   },
   {
@@ -438,10 +497,13 @@
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › A2UI",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    10
+   ],
+   "notes": [
+    "Issue: catalog code empty, no ADK JS agent; every render_a2ui surface fails validation."
+   ],
    "links": []
   },
   {
@@ -453,10 +515,13 @@
    "docPath": "generative-ui/a2ui/fixed-schema",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative › A2UI",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    11
+   ],
+   "notes": [
+    "Issue: agent, display_flight tool, schema and catalog are never given."
+   ],
    "links": []
   },
   {
@@ -468,10 +533,13 @@
    "docPath": "generative-ui/json-render",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    12
+   ],
+   "notes": [
+    "Issue: catalog.ts, registry.tsx, parseSpec and the agent are never shown."
+   ],
    "links": []
   },
   {
@@ -483,10 +551,13 @@
    "docPath": "generative-ui/hashbrown",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Declarative",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    13
+   ],
+   "notes": [
+    "Issue: HashBrownDashboard, the UI kit and the agent are never shown."
+   ],
    "links": []
   },
   {
@@ -498,10 +569,11 @@
    "docPath": "generative-ui/mcp-apps",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Open-ended",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: Gemini skips the server's read_me in about half the runs and the Excalidraw frame stays empty."
+   ],
    "links": []
   },
   {
@@ -513,10 +585,11 @@
    "docPath": "generative-ui/open-generative-ui",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Generative UI › Open-ended",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: the runtime code block is empty; openGenerativeUI written from the prose."
+   ],
    "links": []
   },
   {

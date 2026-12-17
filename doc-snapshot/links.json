@@ -1,0 +1,279 @@
+{
+ "root": "google-adk-js",
+ "savedAt": "2026-12-17",
+ "pages": {
+  "/google-adk-js/webmcp": [
+   "/google-adk-js/frontend-tools"
+  ],
+  "/google-adk-js/quickstart": [
+   "/google-adk-js/auth",
+   "/google-adk-js/frontend-tools",
+   "/google-adk-js/generative-ui/tool-rendering",
+   "/google-adk-js/human-in-the-loop",
+   "/google-adk-js/inspector",
+   "/google-adk-js/intelligence/quickstart",
+   "/google-adk-js/react-spa",
+   "/google-adk-js/shared-state"
+  ],
+  "/google-adk-js/build-with-agents": [],
+  "/google-adk-js/telemetry": [],
+  "/google-adk-js/frontend-tools": [
+   "/google-adk-js/generative-ui",
+   "/google-adk-js/human-in-the-loop",
+   "/google-adk-js/inspector"
+  ],
+  "/google-adk-js/multi-agent/subagents": [
+   "/google-adk-js/quickstart",
+   "/google-adk-js/shared-state",
+   "/google-adk-js/shared-state/streaming"
+  ],
+  "/google-adk-js/prebuilt-components/chat": [
+   "/google-adk-js/custom-look-and-feel/css",
+   "/google-adk-js/custom-look-and-feel/headless-ui",
+   "/google-adk-js/custom-look-and-feel/slots",
+   "/google-adk-js/headless-threads",
+   "/google-adk-js/migrate/v2",
+   "/google-adk-js/prebuilt-components/copilot-threads-drawer",
+   "/google-adk-js/prebuilt-components/popup",
+   "/google-adk-js/prebuilt-components/sidebar"
+  ],
+  "/google-adk-js/community-frameworks": [],
+  "/google-adk-js/prebuilt-components/sidebar": [
+   "/google-adk-js/custom-look-and-feel/slots",
+   "/google-adk-js/migrate/v2",
+   "/google-adk-js/prebuilt-components/chat",
+   "/google-adk-js/prebuilt-components/chat-controls",
+   "/google-adk-js/prebuilt-components/copilot-threads-drawer",
+   "/google-adk-js/prebuilt-components/popup"
+  ],
+  "/google-adk-js/prebuilt-components/popup": [
+   "/google-adk-js/custom-look-and-feel/slots",
+   "/google-adk-js/migrate/v2",
+   "/google-adk-js/prebuilt-components/chat",
+   "/google-adk-js/prebuilt-components/chat-controls",
+   "/google-adk-js/prebuilt-components/sidebar"
+  ],
+  "/google-adk-js/generative-ui/reasoning": [
+   "/google-adk-js/custom-look-and-feel/reasoning-messages"
+  ],
+  "/google-adk-js/voice": [
+   "/google-adk-js/multimodal-attachments"
+  ],
+  "/google-adk-js/multimodal-attachments": [],
+  "/google-adk-js/prebuilt-components/chat-controls": [
+   "/google-adk-js/intelligence/capture-interactions"
+  ],
+  "/google-adk-js/custom-look-and-feel/css": [
+   "/google-adk-js/custom-look-and-feel/headless-ui",
+   "/google-adk-js/custom-look-and-feel/slots"
+  ],
+  "/google-adk-js/custom-look-and-feel/slots": [
+   "/google-adk-js/custom-look-and-feel/markdown",
+   "/google-adk-js/generative-ui/tool-rendering"
+  ],
+  "/google-adk-js/prebuilt-components/copilot-threads-drawer": [
+   "/google-adk-js/AG-UI-Streams",
+   "/google-adk-js/headless-threads",
+   "/google-adk-js/prebuilt-components/chat",
+   "/google-adk-js/threads-lifecycle"
+  ],
+  "/google-adk-js/headless-threads": [
+   "/google-adk-js/intelligence/quickstart",
+   "/google-adk-js/intelligence/self-hosting",
+   "/google-adk-js/intelligence/threads-explained",
+   "/google-adk-js/prebuilt-components/copilot-threads-drawer",
+   "/google-adk-js/threads-import",
+   "/google-adk-js/threads-lifecycle"
+  ],
+  "/google-adk-js/custom-look-and-feel/markdown": [
+   "/google-adk-js/custom-look-and-feel/slots",
+   "/google-adk-js/generative-ui/tool-rendering"
+  ],
+  "/google-adk-js/custom-look-and-feel/reasoning-messages": [],
+  "/google-adk-js/generative-ui/tool-based": [
+   "/google-adk-js/custom-look-and-feel/headless-ui",
+   "/google-adk-js/generative-ui/tool-rendering",
+   "/google-adk-js/human-in-the-loop"
+  ],
+  "/google-adk-js/custom-look-and-feel/headless-ui": [
+   "/google-adk-js/custom-look-and-feel/slots",
+   "/google-adk-js/programmatic-control"
+  ],
+  "/google-adk-js/generative-ui/tool-rendering": [
+   "/google-adk-js/quickstart"
+  ],
+  "/google-adk-js/generative-ui/state-rendering": [
+   "/google-adk-js/quickstart",
+   "/google-adk-js/shared-state",
+   "/google-adk-js/shared-state/streaming"
+  ],
+  "/google-adk-js/generative-ui/components/catalogs": [
+   "/google-adk-js/generative-ui/components",
+   "/google-adk-js/generative-ui/components/standard-catalog",
+   "/google-adk-js/generative-ui/components/state-and-actions"
+  ],
+  "/google-adk-js/generative-ui/components": [
+   "/google-adk-js/generative-ui/components/catalogs",
+   "/google-adk-js/generative-ui/components/from-a2ui",
+   "/google-adk-js/generative-ui/components/markdown-mode",
+   "/google-adk-js/generative-ui/components/standard-catalog",
+   "/google-adk-js/generative-ui/components/state-and-actions",
+   "/google-adk-js/generative-ui/components/surfaces",
+   "/google-adk-js/generative-ui/components/theming",
+   "/google-adk-js/generative-ui/components/transports",
+   "/google-adk-js/inspector"
+  ],
+  "/google-adk-js/generative-ui/components/standard-catalog": [
+   "/google-adk-js/generative-ui/components/catalogs",
+   "/google-adk-js/generative-ui/components/standard-catalog/audio-player",
+   "/google-adk-js/generative-ui/components/standard-catalog/badge",
+   "/google-adk-js/generative-ui/components/standard-catalog/blockquote",
+   "/google-adk-js/generative-ui/components/standard-catalog/bold",
+   "/google-adk-js/generative-ui/components/standard-catalog/box",
+   "/google-adk-js/generative-ui/components/standard-catalog/button",
+   "/google-adk-js/generative-ui/components/standard-catalog/caption",
+   "/google-adk-js/generative-ui/components/standard-catalog/card",
+   "/google-adk-js/generative-ui/components/standard-catalog/carousel",
+   "/google-adk-js/generative-ui/components/standard-catalog/chart",
+   "/google-adk-js/generative-ui/components/standard-catalog/check-box",
+   "/google-adk-js/generative-ui/components/standard-catalog/choice-picker",
+   "/google-adk-js/generative-ui/components/standard-catalog/citation",
+   "/google-adk-js/generative-ui/components/standard-catalog/code",
+   "/google-adk-js/generative-ui/components/standard-catalog/column",
+   "/google-adk-js/generative-ui/components/standard-catalog/date-time-input",
+   "/google-adk-js/generative-ui/components/standard-catalog/divider",
+   "/google-adk-js/generative-ui/components/standard-catalog/entity-card",
+   "/google-adk-js/generative-ui/components/standard-catalog/favicon",
+   "/google-adk-js/generative-ui/components/standard-catalog/flashcard-flip",
+   "/google-adk-js/generative-ui/components/standard-catalog/flow",
+   "/google-adk-js/generative-ui/components/standard-catalog/follow-up",
+   "/google-adk-js/generative-ui/components/standard-catalog/form",
+   "/google-adk-js/generative-ui/components/standard-catalog/grid",
+   "/google-adk-js/generative-ui/components/standard-catalog/html-view",
+   "/google-adk-js/generative-ui/components/standard-catalog/icon",
+   "/google-adk-js/generative-ui/components/standard-catalog/image",
+   "/google-adk-js/generative-ui/components/standard-catalog/image-grid",
+   "/google-adk-js/generative-ui/components/standard-catalog/italic",
+   "/google-adk-js/generative-ui/components/standard-catalog/label",
+   "/google-adk-js/generative-ui/components/standard-catalog/link",
+   "/google-adk-js/generative-ui/components/standard-catalog/link-card",
+   "/google-adk-js/generative-ui/components/standard-catalog/list",
+   "/google-adk-js/generative-ui/components/standard-catalog/map",
+   "/google-adk-js/generative-ui/components/standard-catalog/markdown",
+   "/google-adk-js/generative-ui/components/standard-catalog/math",
+   "/google-adk-js/generative-ui/components/standard-catalog/modal",
+   "/google-adk-js/generative-ui/components/standard-catalog/popover",
+   "/google-adk-js/generative-ui/components/standard-catalog/pressable",
+   "/google-adk-js/generative-ui/components/standard-catalog/pulse-indicator",
+   "/google-adk-js/generative-ui/components/standard-catalog/radio",
+   "/google-adk-js/generative-ui/components/standard-catalog/radio-group",
+   "/google-adk-js/generative-ui/components/standard-catalog/row",
+   "/google-adk-js/generative-ui/components/standard-catalog/segmented-control",
+   "/google-adk-js/generative-ui/components/standard-catalog/select",
+   "/google-adk-js/generative-ui/components/standard-catalog/shimmer-text",
+   "/google-adk-js/generative-ui/components/standard-catalog/slider",
+   "/google-adk-js/generative-ui/components/standard-catalog/spacer",
+   "/google-adk-js/generative-ui/components/standard-catalog/strikethrough",
+   "/google-adk-js/generative-ui/components/standard-catalog/svg",
+   "/google-adk-js/generative-ui/components/standard-catalog/table",
+   "/google-adk-js/generative-ui/components/standard-catalog/tabs",
+   "/google-adk-js/generative-ui/components/standard-catalog/text",
+   "/google-adk-js/generative-ui/components/standard-catalog/text-area",
+   "/google-adk-js/generative-ui/components/standard-catalog/text-field",
+   "/google-adk-js/generative-ui/components/standard-catalog/title",
+   "/google-adk-js/generative-ui/components/standard-catalog/tooltip",
+   "/google-adk-js/generative-ui/components/standard-catalog/underline",
+   "/google-adk-js/generative-ui/components/standard-catalog/video",
+   "/google-adk-js/generative-ui/components/theming"
+  ],
+  "/google-adk-js/generative-ui/components/state-and-actions": [
+   "/google-adk-js/generative-ui/components/catalogs"
+  ],
+  "/google-adk-js/generative-ui/components/surfaces": [
+   "/google-adk-js/generative-ui/components",
+   "/google-adk-js/generative-ui/components/catalogs"
+  ],
+  "/google-adk-js/generative-ui/components/markdown-mode": [
+   "/google-adk-js/generative-ui/components/state-and-actions",
+   "/google-adk-js/generative-ui/components/surfaces",
+   "/google-adk-js/generative-ui/components/transports"
+  ],
+  "/google-adk-js/generative-ui/components/from-a2ui": [
+   "/google-adk-js/generative-ui/components/catalogs",
+   "/google-adk-js/generative-ui/components/markdown-mode",
+   "/google-adk-js/generative-ui/components/standard-catalog",
+   "/google-adk-js/generative-ui/components/state-and-actions",
+   "/google-adk-js/generative-ui/components/surfaces"
+  ],
+  "/google-adk-js/generative-ui/components/theming": [],
+  "/google-adk-js/generative-ui/components/transports": [
+   "/google-adk-js/generative-ui/components/markdown-mode",
+   "/google-adk-js/generative-ui/components/standard-catalog"
+  ],
+  "/google-adk-js/generative-ui/a2ui": [
+   "/google-adk-js/generative-ui/a2ui/dynamic-schema",
+   "/google-adk-js/generative-ui/a2ui/fixed-schema",
+   "/google-adk-js/generative-ui/a2ui/styling",
+   "/google-adk-js/generative-ui/components"
+  ],
+  "/google-adk-js/generative-ui/a2ui/fixed-schema": [
+   "/google-adk-js/generative-ui/a2ui/advanced",
+   "/google-adk-js/generative-ui/a2ui/dynamic-schema"
+  ],
+  "/google-adk-js/generative-ui/json-render": [
+   "/google-adk-js/generative-ui/hashbrown"
+  ],
+  "/google-adk-js/generative-ui/hashbrown": [
+   "/google-adk-js/generative-ui/json-render"
+  ],
+  "/google-adk-js/generative-ui/mcp-apps": [
+   "/google-adk-js/intelligence/quickstart"
+  ],
+  "/google-adk-js/generative-ui/a2ui/dynamic-schema": [
+   "/google-adk-js/generative-ui/a2ui/fixed-schema"
+  ],
+  "/google-adk-js/generative-ui/open-generative-ui": [
+   "/google-adk-js/frontend-tools"
+  ],
+  "/google-adk-js/shared-state/streaming": [
+   "/google-adk-js/shared-state"
+  ],
+  "/google-adk-js/shared-state": [
+   "/google-adk-js/inspector",
+   "/google-adk-js/programmatic-control",
+   "/google-adk-js/quickstart",
+   "/google-adk-js/shared-state/agent-readonly",
+   "/google-adk-js/shared-state/rendering-in-app",
+   "/google-adk-js/shared-state/streaming"
+  ],
+  "/google-adk-js/shared-state/agent-readonly": [
+   "/google-adk-js/inspector",
+   "/google-adk-js/quickstart",
+   "/google-adk-js/shared-state",
+   "/google-adk-js/shared-state/streaming"
+  ],
+  "/google-adk-js/shared-state/rendering-in-app": [
+   "/google-adk-js/shared-state",
+   "/google-adk-js/shared-state/agent-readonly",
+   "/google-adk-js/shared-state/streaming"
+  ],
+  "/google-adk-js/human-in-the-loop": [
+   "/google-adk-js/human-in-the-loop/headless",
+   "/google-adk-js/human-in-the-loop/useInterrupt",
+   "/google-adk-js/inspector"
+  ],
+  "/google-adk-js/human-in-the-loop/useInterrupt": [
+   "/google-adk-js/human-in-the-loop",
+   "/google-adk-js/human-in-the-loop/headless"
+  ],
+  "/google-adk-js/human-in-the-loop/headless": [
+   "/google-adk-js/human-in-the-loop",
+   "/google-adk-js/human-in-the-loop/useInterrupt"
+  ],
+  "/google-adk-js/human-in-the-loop/governed-actions": [
+   "/google-adk-js/frontend-tools",
+   "/google-adk-js/human-in-the-loop",
+   "/google-adk-js/human-in-the-loop/useInterrupt"
+  ]
+ }
+}

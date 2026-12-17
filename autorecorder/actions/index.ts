@@ -20,6 +20,15 @@ import {
   runPromptOrError,
   runThreadsDrawerAction,
   runVoiceMicAction,
+  runSharedStateAction,
+  runRenderingInAppDocAction,
+  runAgentReadonlyAction,
+  runHitlOverviewAction,
+  runUseInterruptAction,
+  runHeadlessInterruptsAction,
+  runGovernedActionsAction,
+  runWebMcpAction,
+  runSubagentsAction,
 } from './adkjs.actions';
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
@@ -49,6 +58,16 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'a2ui-fixed': runKeyboardSendAction,
   'mcp-apps': runIframeAction, // waits (up to 4 min) for the widget iframe
   'open-generative-ui': runIframeAction,
+  // Interactivity / Sub-agents
+  'shared-state': runSharedStateAction, // "Make it playful", then the agent writes notes
+  'rendering-in-app': runRenderingInAppDocAction, // the doc's page, then the harness copy (agent="my_agent")
+  'agent-readonly': runAgentReadonlyAction, // open the sidebar; the reply must name the context value
+  'hitl-overview': runHitlOverviewAction, // book_call card -> Tue 3 PM; scheduler interrupt -> Wed 10 AM
+  'use-interrupt': runUseInterruptAction, // scheduler interrupt -> Wed 10 AM; delete_file confirmation -> Reject
+  'headless-interrupts': runHeadlessInterruptsAction, // Book call -> slot buttons -> Tue 3 PM
+  'governed-actions': runGovernedActionsAction, // approval card -> Reject
+  webmcp: runWebMcpAction, // agent calls searchOrders; the WebMCP stand-in calls it too
+  subagents: runSubagentsAction, // the delegation log fills
 };
 
 export async function executePageAction(

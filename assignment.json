@@ -601,10 +601,11 @@
    "docPath": "shared-state",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity › Shared state",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: banner says not available; set_notes and preferences work."
+   ],
    "links": []
   },
   {
@@ -616,10 +617,13 @@
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity › Shared state",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: the page crashes (useAgent asks for 'default'), and no ADK JS agent ever writes the canvas items."
+   ],
    "links": []
   },
   {
@@ -631,10 +635,13 @@
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity › Shared state",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    15
+   ],
+   "notes": [
+    "Issue: \"Not available for ADK JS yet\"; the page shows no code."
+   ],
    "links": []
   },
   {
@@ -646,10 +653,11 @@
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity › Shared state",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: banner says not available; the instruction provider works."
+   ],
    "links": []
   },
   {
@@ -661,10 +669,11 @@
    "docPath": "human-in-the-loop",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity › Human-in-the-loop",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: banner says not available; book_call and requestInputTool both work."
+   ],
    "links": []
   },
   {
@@ -676,10 +685,11 @@
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity › Human-in-the-loop",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: banner says not available; both interrupt flows work."
+   ],
    "links": []
   },
   {
@@ -691,10 +701,13 @@
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity › Human-in-the-loop",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "⚠️",
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Issue: the useHeadlessInterrupt hook the second panel uses is never defined; the main panel works."
+   ],
    "links": []
   },
   {
@@ -706,10 +719,13 @@
    "docPath": "human-in-the-loop/governed-actions",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity › Human-in-the-loop",
-   "status": "N/A",
-   "probed": false,
-   "findings": [],
-   "notes": [],
+   "status": "⚠️",
+   "findings": [
+    17
+   ],
+   "notes": [
+    "Issue: the useInterrupt variant has only a LangChain Python backend; the useHumanInTheLoop variant works."
+   ],
    "links": []
   },
   {
@@ -721,10 +737,11 @@
    "docPath": "webmcp",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Interactivity",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: searchOrders is never defined."
+   ],
    "links": []
   },
   {
@@ -736,10 +753,11 @@
    "docPath": "multi-agent/subagents",
    "reachable": "sidebar",
    "reachableVia": "sidebar: Agent capabilities",
-   "status": "N/A",
-   "probed": false,
+   "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: banner says not available; the delegation log works."
+   ],
    "links": []
   }
  ]

@@ -918,3 +918,226 @@ export const runMultimodalAttachmentsAction: PageActionHandler = scripted([
   { attach: 'frontend/public/demo-files/sample.png', holdMs: 2500 },
   { prompt: 'What is in this image?' },
 ]);
+
+// ---------------------------------------------------------------------------------------------
+// Interactivity pages (Shared state, Human-in-the-loop, WebMCP) and Sub-agents
+// ---------------------------------------------------------------------------------------------
+
+/** Poll until `probe` returns text matching `re` (max `maxMs`); the last text seen, or null. */
+async function waitForMatch(probe: () => Promise<string | null>, re: RegExp, maxMs: number): Promise<string | null> {
+  const until = Date.now() + maxMs;
+  while (Date.now() < until) {
+    const t = await probe();
+    if (t && re.test(t)) return t;
+    await sleep(1000);
+  }
+  return null;
+}
+
+/** Click the chat's floating toggle (a CopilotSidebar / CopilotPopup that starts closed). */
+async function openChatToggle(page: Page): Promise<boolean> {
+  const input = page.locator('textarea:visible').first();
+  if (await input.isVisible().catch(() => false)) return true;
+  const toggle = page.locator('[data-testid="copilot-chat-toggle"]').first();
+  if (!(await toggle.waitFor({ state: 'visible', timeout: 30000 }).then(() => true, () => false))) return false;
+  mark('click', 'open chat');
+  await glideClick(page, toggle);
+  return input.waitFor({ state: 'visible', timeout: 15000 }).then(() => true, () => false);
+}
+
+type HitlTurn = {
+  /** Open the demo on this `?tab=` first (HITL demos: book_call / scheduler / file_manager). */
+  tab?: string;
+  prompt: string;
+  /** The interrupt / HITL card's button to click. */
+  button: string;
+  /** What must show after the click: matched against the last assistant message (or the page with `onPage`). */
+  expect: RegExp;
+  onPage?: boolean;
+};
+
+/** Prompt, wait for the HITL card's button, click it, wait until the resumed run shows `expect`. */
+async function hitlTurn(page: Page, config: PageRecordConfig, ctx: ActionContext, turn: HitlTurn): Promise<boolean> {
+  if (turn.tab) {
+    mark('demo', `tab ${turn.tab}`);
+    await page.goto(`${BASE}/${config.route}/demo-chat?tab=${turn.tab}`, { waitUntil: 'load' }).catch(() => {});
+    await sleep(4000);
+  }
+  await sendAndAwaitRun(page, turn.prompt, 180000);
+  const btn = page.getByRole('button', { name: turn.button, exact: true }).last();
+  const shown = await btn.waitFor({ state: 'visible', timeout: 180000 }).then(() => true, () => false);
+  void checkpoint(`card:${turn.tab ?? 'default'}`, `"${turn.button}" button rendered (agent paused for the user)`, async () => (shown ? 'visible' : null));
+  if (!shown) {
+    ctx.fail(`No "${turn.button}" button after "${turn.prompt}"${turn.tab ? ` (tab ${turn.tab})` : ''}: the agent never paused for the user.`);
+    return false;
+  }
+  await sleep(1500);
+  const replyBefore = await lastReply(page)();
+  mark('click', turn.button);
+  await glideClick(page, btn);
+  // Only a reply that arrived after the click counts (the paused turn may already hold text).
+  const probe = turn.onPage
+    ? () => page.evaluate(() => document.body.innerText).catch(() => null)
+    : async () => {
+        const t = await lastReply(page)();
+        return t && t !== replyBefore ? t : null;
+      };
+  const seen = await waitForMatch(probe, turn.expect, 180000);
+  void checkpoint(`resumed:${turn.tab ?? 'default'}`, `after "${turn.button}": ${turn.expect}`, async () => (seen ? seen.slice(0, 200) : null));
+  await waitForStopGone(page, 60000);
+  await waitForQuiet(page, 4000, 30000);
+  if (!seen) {
+    ctx.fail(`After clicking "${turn.button}" the run never showed ${turn.expect}${turn.tab ? ` (tab ${turn.tab})` : ''}.`);
+    return false;
+  }
+  await sleep(2500);
+  return true;
+}
+
+function hitlTake(turns: HitlTurn[]): PageActionHandler {
+  return async (page, config, _root, ctx) => {
+    for (const t of turns) await hitlTurn(page, config, ctx, t);
+  };
+}
+
+/** HITL Overview: useHumanInTheLoop book_call (pick Tue 3 PM), then the requestInputTool interrupt (pick Wed 10 AM). */
+export const runHitlOverviewAction: PageActionHandler = hitlTake([
+  { prompt: 'Book a call about the Q3 roadmap.', button: 'Tue 3 PM', expect: /Call booked for Tue 3 PM/, onPage: true },
+  { tab: 'scheduler', prompt: 'Book a meeting about the launch plan.', button: 'Wed 10 AM', expect: /Wed(nesday)?\b[^]*10/i },
+]);
+
+/** useInterrupt: requestInputTool interrupt (pick Wed 10 AM), then requireConfirmation (Reject → file kept). */
+export const runUseInterruptAction: PageActionHandler = hitlTake([
+  { prompt: 'Book a meeting about the launch plan.', button: 'Wed 10 AM', expect: /Wed(nesday)?\b[^]*10/i },
+  { tab: 'file_manager', prompt: 'Delete the file notes.txt.', button: 'Reject', expect: /kept|not (been )?deleted|rejected/i },
+]);
+
+/** Governed actions: the approval card (useHumanInTheLoop) appears; Reject → the agent says it did not send. */
+export const runGovernedActionsAction: PageActionHandler = hitlTake([
+  {
+    prompt: 'Send an email to alex@example.com with the subject "Report" saying the Q3 report is ready.',
+    button: 'Reject',
+    // The page: "Click Reject, and the agent replies that it did not send the email." Any reply about
+    // the email passes here; the wording is judged from final.png / result.json.
+    expect: /send|sent|email/i,
+  },
+]);
+
+/** Headless interrupts: no chat. Book call → slot buttons → Tue 3 PM → the run resumes (harness transcript). */
+export const runHeadlessInterruptsAction: PageActionHandler = async (page, _config, _root, ctx) => {
+  const book = page.getByRole('button', { name: 'Book call', exact: true }).first();
+  await book.waitFor({ state: 'visible', timeout: 60000 });
+  await sleep(2500);
+  mark('click', 'Book call');
+  await glideClick(page, book);
+  const slot = page.getByRole('button', { name: 'Tue 3 PM', exact: true }).first();
+  const shown = await slot.waitFor({ state: 'visible', timeout: 180000 }).then(() => true, () => false);
+  void checkpoint('card', 'slot buttons replace "Book call" (interrupt)', async () => (shown ? await probeText(page.getByText('Pick a slot for', { exact: false }).first()) ?? 'visible' : null));
+  if (!shown) {
+    ctx.fail('Clicking "Book call" never showed the slot buttons: the agent did not pause.');
+    return;
+  }
+  await sleep(2000);
+  mark('click', 'Tue 3 PM');
+  await glideClick(page, slot);
+  const transcript = page.locator('[data-testid="transcript"]');
+  const seen = await waitForMatch(() => probeText(transcript), /assistant:[^\n]*Tue[^\n]*3/i, 180000);
+  const back = await book.waitFor({ state: 'visible', timeout: 30000 }).then(() => true, () => false);
+  void checkpoint('resumed', 'run resumed: assistant confirms Tue 3 PM', async () => (seen ? seen.split('\n').filter((l) => /assistant:/.test(l)).pop() ?? seen : null));
+  void checkpoint('reset', '"Book call" button back', async () => back);
+  if (!seen) ctx.fail('After picking Tue 3 PM the agent never confirmed the slot.');
+  else if (!back) ctx.fail('The run resumed but the "Book call" button did not come back.');
+  await sleep(3000);
+};
+
+/** Shared state: click "Make it playful" (UI writes preferences), then ask the agent to remember things (agent writes notes). */
+export const runSharedStateAction: PageActionHandler = scripted([
+  { click: 'Make it playful', holdMs: 2000 },
+  { prompt: 'Please remember that I like green tea and that my dentist appointment is on Friday.' },
+]);
+
+/** Agent read-only context: open the sidebar, ask "What is my name?"; the reply must name Zephyrine Quill. */
+export const runAgentReadonlyAction: PageActionHandler = async (page, config, root, ctx) => {
+  if (!(await openChatToggle(page))) {
+    ctx.fail('The CopilotSidebar never opened.');
+    return;
+  }
+  await sleep(1500);
+  // Intelligence runtime: the run POST returns at once; wait for the Stop button to go instead.
+  await sendAndAwaitRun(page, config.prompt, 180000);
+  await waitForStopGone(page, 180000);
+  const reply = await waitForMatch(lastReply(page), /Zephyrine/i, 30000);
+  void checkpoint('context', 'the reply names the useAgentContext value (Zephyrine Quill)', async () => reply ?? (await lastReply(page)()));
+  if (!reply) ctx.fail(`The reply does not name Zephyrine Quill: ${JSON.stringify(((await lastReply(page)()) ?? '').slice(0, 160))}`);
+  await sleep(2500);
+};
+
+/**
+ * Render agent state in your app: the doc's page (its own provider, no agent: Canvas's useAgent()
+ * asks for "default") first, then the harness copy naming my_agent, where the prompt asks the agent
+ * to add a task. The canvas must list a third item.
+ */
+export const runRenderingInAppDocAction: PageActionHandler = async (page, config, root, ctx) => {
+  const crash = page.getByText(/not found|Reload to try again|Something went wrong/i).first();
+  const crashed = await crash.waitFor({ state: 'visible', timeout: 30000 }).then(() => true, () => false);
+  void checkpoint('doc-page', "the doc's page as published", async () => (crashed ? await probeText(crash) : await probeText(page.locator('main.canvas'))));
+  if (crashed) {
+    mark('error');
+    await glideTo(page, crash, 3000);
+  } else {
+    await sleep(3000);
+  }
+  await scripted([
+    { goto: '/shared-state/rendering-in-app/harness', holdMs: 6000 },
+    { waitText: 'Project launch', timeoutMs: 30000 },
+  ])(page, config, root, ctx);
+  const items = page.locator('main.canvas li');
+  const before = await items.count();
+  // Intelligence runtime: the run POST returns at once; wait for the Stop button to go instead.
+  await sendAndAwaitRun(page, config.prompt, 180000);
+  await waitForStopGone(page, 180000);
+  await waitForQuiet(page, 4000, 30000);
+  void checkpoint('reply', 'agent reply', lastReply(page));
+  const after = await items.count();
+  void checkpoint('canvas', 'the agent added an item to the canvas', async () => `${before} → ${after} item(s)`, { ok: () => after > before });
+  if (crashed) ctx.fail("The doc's page does not load: its provider names no agent, so useAgent() asks for 'default'.");
+  if (after <= before) ctx.fail(`The agent did not add the task to the canvas (${before} → ${after} items): the page gives no ADK JS agent that writes items.`);
+  await sleep(2500);
+};
+
+/** WebMCP: the agent calls searchOrders from the chat; then the stand-in inspector calls it like a browser agent. */
+export const runWebMcpAction: PageActionHandler = async (page, config, _root, ctx) => {
+  const listed = await page.getByText('searchOrders', { exact: true }).first()
+    .waitFor({ state: 'visible', timeout: 30000 }).then(() => true, () => false);
+  void checkpoint('registered', 'searchOrders registered on document.modelContext', async () => (listed ? 'listed' : null));
+  if (!listed) ctx.fail('CopilotKit registered no WebMCP tool (searchOrders not on document.modelContext).');
+  // Intelligence runtime: the run POST returns at once; wait for the Stop button to go instead.
+  await sendAndAwaitRun(page, config.prompt, 180000);
+  await waitForStopGone(page, 180000);
+  const reply = await waitForMatch(lastReply(page), /A-1001|A-1004|shoes|headlamp/i, 30000);
+  void checkpoint('reply', 'agent lists the open orders (searchOrders ran from the chat)', async () => reply ?? (await lastReply(page)()));
+  if (!reply) ctx.fail('The agent reply does not list the open orders from searchOrders.');
+  const callBtn = page.getByRole('button', { name: /^Call searchOrders/ }).first();
+  if (await callBtn.isVisible().catch(() => false)) {
+    mark('click', 'browser-agent call');
+    await glideClick(page, callBtn);
+    const res = page.locator('[data-testid="webmcp-result"]');
+    const ok = await res.waitFor({ state: 'visible', timeout: 10000 }).then(() => true, () => false);
+    void checkpoint('webmcp-call', 'browser-agent call returns the handler result', async () => (ok ? await probeText(res) : null));
+    if (!ok) ctx.fail('Calling searchOrders through document.modelContext returned nothing.');
+  }
+  await sleep(3000);
+};
+
+/** Sub-agents: the supervisor delegates; the DelegationLog must list the sub-agent calls. */
+export const runSubagentsAction: PageActionHandler = async (page, config, _root, ctx) => {
+  await sendAndAwaitRun(page, config.prompt, 240000);
+  await waitForStopGone(page, 300000);
+  await waitForQuiet(page, 6000, 60000);
+  const rows = page.locator('[data-testid="delegation-log"] li');
+  const n = await rows.count();
+  void checkpoint('delegations', 'DelegationLog lists the sub-agent calls', async () => (n ? `${n} delegation(s): ${(await rows.allInnerTexts()).map((t) => t.split(':')[0]).join(', ')}` : null));
+  void checkpoint('reply', 'supervisor reply', lastReply(page));
+  if (n === 0) ctx.fail('The delegation log stayed empty: no `delegations` state reached the UI.');
+  await sleep(3000);
+};

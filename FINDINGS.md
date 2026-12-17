@@ -1,6 +1,6 @@
 # Findings: CopilotKit docs, Google ADK (JavaScript) + React
 
-Open doc defects for https://docs.copilotkit.ai/google-adk-js (React / Next.js; the ADK JS agent runs inside the Next.js Copilot Runtime through `@ag-ui/adk-js` `ADKJSAgent`), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings. Interactivity and Agent capabilities pages are reported separately.
+Open doc defects for https://docs.copilotkit.ai/google-adk-js (React / Next.js; the ADK JS agent runs inside the Next.js Copilot Runtime through `@ag-ui/adk-js` `ADKJSAgent`), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
 Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/a2ui-renderer` 1.93.0, `@ag-ui/adk-js` 0.0.1, `@ag-ui/client` 1.0.5, `@google/adk` 2.6.0, `next` 16.4.6, `react` 19.3.1 · model `gemini-3.8-flash` as the docs write it · Node 24.19, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-12-17).
 
@@ -77,6 +77,27 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/a2ui-rend
 - **Doc:** only the `chat.tsx` slot fragment and a three-line renderer excerpt; no ADK JS agent.
 - **Result:** the chat answers in prose, no dashboard (probe 2/2).
 
+### [Render agent state in your app](https://docs.copilotkit.ai/google-adk-js/shared-state/rendering-in-app)
+**#14 The page crashes as published, and no ADK JS agent ever updates the canvas.**
+- **Doc:** `<CopilotKit runtimeUrl="/api/copilotkit">` (no `agent`) with `const { agent, isReady } = useAgent();`, and "Ask the agent to add a task called 'Write the launch post'. A new item appears in the canvas list."
+- **Error:** `useAgent: Agent 'default' not found after runtime sync (runtimeUrl=/api/copilotkit). Known agents: [...]`; the page shows "This page couldn't load… Reload to try again" (the Quickstart registers `my_agent`). Probe 2/2.
+- **Confirmed by harness:** on the Quickstart's provider the canvas renders, but the agent answers "Done! I've added "Write the launch post" to your task list" while the canvas stays at 2 items: the page gives no ADK JS tool that writes `title` / `items`.
+
+### [State Streaming](https://docs.copilotkit.ai/google-adk-js/shared-state/streaming)
+**#15 The page shows no code for ADK JS.**
+- **Doc:** "Not available for ADK JS yet" banner; the backend section names only LangChain Python / TypeScript mappings and has no code block (live page checked).
+- **Result:** nothing to build; the route is a notes page only.
+
+### [Headless Interrupts](https://docs.copilotkit.ai/google-adk-js/human-in-the-loop/headless)
+**#16 `useHeadlessInterrupt` is never defined (⚠️: the main panel works).**
+- **Doc:** "The same panel, built on the `useHeadlessInterrupt` hook from the snippet": `const { pending, resolve } = useHeadlessInterrupt("interrupt-headless");`.
+- **Result:** no such snippet on the ADK JS page (live page checked), so that panel cannot run (kept verbatim, `?panel=raw`). The `useInterrupt({ renderInChat: false })` panel works: Book call → slot → "Your call with sales has been confirmed for Tue 3 PM."
+
+### [Governed Action Approval UI](https://docs.copilotkit.ai/google-adk-js/human-in-the-loop/governed-actions)
+**#17 The `useInterrupt` variant has no ADK JS backend (⚠️: the `useHumanInTheLoop` variant works).**
+- **Doc:** the only agent is a LangChain Python `agent.py` calling `interrupt({"action": action})`.
+- **Result:** ADK JS's own interrupt (`requireConfirmation`) carries `metadata.toolName`, not `metadata.action`, so `GovernedActionApproval` would render nothing. The `useHumanInTheLoop` card on `my_agent` works (Reject → "the Q3 report email hasn't been sent").
+
 ## Minor notes
 
 - "Not available for ADK JS yet" banner on pages whose code works on ADK JS: CSS Customization, Slots, Frontend Tools, Tool Call Rendering, State Rendering, MCP Apps, Open Generative UI.
@@ -94,9 +115,18 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/a2ui-rend
 - Dynamic Schema A2UI: the page names the injected tool `generate_a2ui`; 1.93 injects `render_a2ui`.
 - MCP Apps: "Wire the runtime to your MCP server(s)" shows no ADK JS code (the only route is a BuiltInAgent on OpenAI; the Quickstart's ADK agent is swapped in, `CHANGED:`). Gemini skips the server's `read_me` tool in about half the runs and the Excalidraw frame stays empty.
 - Open Generative UI: the "Enable it in the runtime" and provider code blocks are empty; `openGenerativeUI: { agents: ["my_agent"] }` is written from the prose (`ADDED:`).
+- "Not available for ADK JS yet" banner on Interactivity pages whose code works: Shared State, Agent Read-Only Context, HITL Overview, Pausing the Agent for Input, Sub-agents.
+- Shared State: the "Writing agent state" fragment calls `agent.setState({ language: newLanguage })` without spreading `agent.state` (the page says omitted keys are removed); `newLanguage` and imports are missing.
+- Render agent state in your app: `Canvas.tsx` needs `"use client"`; `toggleItem` is never wired to any UI.
+- Headless Interrupts: the first panel's snippet has no imports (`useCopilotKit`, `useAgent`, `useInterrupt`).
+- HITL Overview: the page says to name `book_call` in the agent's instruction but gives no instruction (works without one).
+- WebMCP: `searchOrders` is never defined.
 - Next.js dev "N Issues" badge hidden with `devIndicators: false` (HARNESS, QA-RULES §1).
 
 ## Build-only
+
+- Governed Action Approval UI: the render returns `null` where `useInterrupt` expects an element (TS2322); `z.record(z.unknown())` TS2554.
+- Render agent state in your app: implicit-any `it` in `toggleItem` (TS7006).
 
 - Slots: the Props Override snippet's `"data-testid"` fails `tsc` (TS2353).
 - Multimodal Attachments: the `onError` snippet's `event.code` fails `tsc` (TS2339).

@@ -22,12 +22,14 @@ import { agents as basicsAgents } from "./groups/basics"; // ADDED: HARNESS: Bas
 import { agents as genuiAgents } from "./groups/genui"; // ADDED: HARNESS: Generative UI pages' agent ids
 import { agents as genuiDeclarativeAgents } from "./groups/genui-declarative"; // ADDED: HARNESS: Components and surfaces evidence agent
 import { agents as genuiA2uiAgents } from "./groups/genui-a2ui"; // ADDED: HARNESS: A2UI pages' agents (none given by the docs)
+import { agents as interactivityAgents } from "./groups/interactivity"; // ADDED: HARNESS: Shared state / HITL / Sub-agents pages' agent ids
 
 export const agents = {
   ...basicsAgents, // CHANGED: HARNESS: Basics pages' agents (groups/basics.ts)
   ...genuiAgents, // CHANGED: HARNESS: Generative UI pages' agents (groups/genui.ts)
   ...genuiDeclarativeAgents, // CHANGED: HARNESS: Components and surfaces evidence agent (groups/genui-declarative.ts)
   ...genuiA2uiAgents, // CHANGED: HARNESS: A2UI pages' agents (groups/genui-a2ui.ts)
+  ...interactivityAgents, // CHANGED: HARNESS: Shared state / HITL / Sub-agents pages' agents (groups/interactivity.ts)
   my_agent: new ADKJSAgent({
     appName: "demo_app",
     agent,

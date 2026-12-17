@@ -1,0 +1,55 @@
+/*
+ * https://docs.copilotkit.ai/google-adk-js/custom-look-and-feel/css
+ * Every CSS block the page gives (each titled "globals.css" there), verbatim, in page order.
+ * HARNESS: kept next to the demo and imported only by it, so the rules do not reach other routes.
+ * The page's demo `theme.css` (`.chat-css-demo-scope`) is never shown, so it is not here.
+ */
+
+/* #region v2-primary (CSS Variables: "In v2, set the same color with a CSS rule") */
+.my-chat [data-copilotkit] {
+  --primary: #222222;
+}
+/* #endregion */
+
+/* #region v2-tokens (v2 Design Tokens) */
+[data-copilotkit] {
+  --primary: oklch(0.55 0.22 264); /* accent / action color */
+  --primary-foreground: oklch(0.99 0 0); /* text on primary */
+  --background: oklch(1 0 0); /* surface background */
+  --foreground: oklch(0.145 0 0); /* primary text */
+  --muted: oklch(0.97 0 0); /* subtle backgrounds */
+  --border: oklch(0.922 0 0); /* dividers, outlines */
+  --radius: 0.625rem; /* global corner radius */
+}
+
+/* Dark mode is keyed off a `.dark` ancestor */
+.dark [data-copilotkit] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --border: oklch(0.269 0 0);
+}
+/* #endregion */
+
+/* #region custom-css (Custom CSS) */
+.copilotKitButton {
+  border-radius: 0;
+}
+
+.copilotKitMessages {
+  padding: 2rem;
+}
+
+.copilotKitUserMessage {
+  background: #007AFF;
+}
+/* #endregion */
+
+/* #region custom-fonts (Custom Fonts) */
+.copilotKitMessages {
+  font-family: Arial, sans-serif;
+}
+
+.copilotKitInput {
+  font-family: Arial, sans-serif;
+}
+/* #endregion */

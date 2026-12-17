@@ -30,3 +30,4 @@ logs/
 __pycache__/
 *.pyc
 out/
+*.tsbuildinfo

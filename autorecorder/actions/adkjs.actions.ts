@@ -828,3 +828,59 @@ export const runVoiceMicAction: PageActionHandler = async (page, _config, _root,
   if (!reply) ctx.fail(`No reply to the transcribed prompt "${text}".`);
   await glideTo(page, page.locator(assistant).last(), 2500);
 };
+
+// ---------------------------------------------------------------------------------------------
+// Basics pages
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Open, close, and feedback: the nav button opens the controlled sidebar (open + onOpenChange),
+ * a prompt gets a reply there; then the Feedback tab: a reply, a thumbs-up, and the stand-in
+ * analytics.track call listed beside the chat.
+ */
+export const runChatControlsAction: PageActionHandler = async (page, config, root, ctx) => {
+  await scripted([{ click: 'Ask the assistant', holdMs: 2500 }])(page, config, root, ctx);
+  const opened = await page.locator('textarea:visible').first().isVisible().catch(() => false);
+  void checkpoint('open', 'the sidebar opened from the nav button', async () => (opened ? 'composer visible' : null));
+  if (!opened) {
+    ctx.fail('Clicking "Ask the assistant" did not open the sidebar.');
+    return;
+  }
+  await keyboardSend(page, config, root, ctx);
+  await scripted([{ click: 'Feedback (thumbs)', holdMs: 2500 }])(page, config, root, ctx);
+  await keyboardSend(page, { ...config, prompt: config.prompts?.[0] ?? config.prompt }, root, ctx);
+  const up = page.getByRole('button', { name: 'Good response' }).last();
+  const shown = await up.waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);
+  void checkpoint('thumbs', 'thumbs-up button under the reply', async () => (shown ? 'visible' : null));
+  if (!shown) {
+    ctx.fail('No thumbs-up button under the assistant reply.');
+    return;
+  }
+  mark('click', 'thumbs up');
+  await glideClick(page, up);
+  const logged = await page.locator('[data-testid="feedback-event"]').first()
+    .waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+  void checkpoint('feedback', 'onThumbsUp ran (analytics.track listed)', () => probeText(page.locator('[data-testid="feedback-event"]').first()));
+  if (!logged) ctx.fail('Clicking thumbs-up did not call onThumbsUp.');
+  await sleep(3000);
+};
+
+/** Frontend Tools: after the reply, the page body must carry the background the tool set. */
+export const runFrontendToolsAction: PageActionHandler = async (page, config, root, ctx) => {
+  await keyboardSend(page, config, root, ctx);
+  const bodyBg = () => page.evaluate(() => document.body.style.background).catch(() => '');
+  let bg = await bodyBg();
+  for (let i = 0; i < 10 && !bg; i++) {
+    await sleep(1000);
+    bg = await bodyBg();
+  }
+  void checkpoint('tool', 'change_background ran (document.body.style.background set)', async () => bg || null);
+  if (!bg) ctx.fail('The page background never changed: change_background did not run.');
+  await sleep(3000);
+};
+
+/** Multimodal Attachments: attach the sample image through the chat's + menu, then ask about it. */
+export const runMultimodalAttachmentsAction: PageActionHandler = scripted([
+  { attach: 'frontend/public/demo-files/sample.png', holdMs: 2500 },
+  { prompt: 'What is in this image?' },
+]);

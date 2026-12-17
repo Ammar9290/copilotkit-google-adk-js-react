@@ -3,6 +3,8 @@ import type { RouteMeta } from "@/lib/nav-config";
 const CTRL = "Controlled";
 const DECL = "Declarative";
 const CAS = "Declarative › Components and surfaces";
+const A2UI = "Declarative › A2UI";
+const OPEN = "Open-ended";
 
 /** Nav entries for this section, in doc-sidebar order. */
 export const routes: RouteMeta[] = [
@@ -186,6 +188,95 @@ export const routes: RouteMeta[] = [
       "frontend/src/app/generative-ui/components/from-a2ui/_doc/app/app-ui.tsx",
       "frontend/src/app/generative-ui/components/from-a2ui/_doc/app/providers.tsx",
       "frontend/src/app/generative-ui/components/from-a2ui/demo-chat/page.tsx",
+    ],
+  },
+  {
+    id: "a2ui-dynamic",
+    path: "/generative-ui/a2ui/dynamic-schema",
+    title: "Dynamic Schema A2UI",
+    docPath: "/generative-ui/a2ui/dynamic-schema",
+    summary: "ADK JS page: catalog/renderers/provider code empty; runs the page's catalog-free runtime switch a2ui: { injectA2UITool: true } on an ADK agent told to call generate_a2ui.",
+    folder: A2UI,
+    hasDemo: true,
+    nestedProvider: true,
+    files: [
+      "frontend/src/app/api/copilotkit-a2ui-dynamic/[[...slug]]/route.ts",
+      "frontend/src/copilotkit/groups/genui-a2ui.ts",
+      "frontend/src/app/generative-ui/a2ui/dynamic-schema/_doc/a2ui-middleware.ts",
+      "frontend/src/app/generative-ui/a2ui/dynamic-schema/demo-chat/page.tsx",
+    ],
+  },
+  {
+    id: "a2ui-fixed",
+    path: "/generative-ui/a2ui/fixed-schema",
+    title: "Fixed Schema A2UI",
+    docPath: "/generative-ui/a2ui/fixed-schema",
+    summary: "ADK JS page: provider a2ui={{ catalog }} + runtime injectA2UITool: false; definitions/renderers/catalog, the agent and its display_flight tool are not shown.",
+    folder: A2UI,
+    hasDemo: true,
+    nestedProvider: true,
+    files: [
+      "frontend/src/app/generative-ui/a2ui/fixed-schema/_doc/app/page.tsx",
+      "frontend/src/app/api/copilotkit-a2ui-fixed-schema/[[...slug]]/route.ts",
+      "frontend/src/app/generative-ui/a2ui/fixed-schema/_doc/app/a2ui/catalog.ts",
+      "frontend/src/copilotkit/groups/genui-a2ui.ts",
+    ],
+  },
+  {
+    id: "json-render",
+    path: "/generative-ui/json-render",
+    title: "JSON Render",
+    docPath: "/generative-ui/json-render",
+    summary: "ADK JS page: chat.tsx slot + renderer excerpt only; catalog.ts, registry.tsx, parseSpec and the agent prompt are not shown. Demo: plain chat on my_agent.",
+    folder: DECL,
+    hasDemo: true,
+    files: [
+      "frontend/src/app/generative-ui/json-render/_doc/json-render-renderer.tsx",
+      "frontend/src/app/generative-ui/json-render/_doc/chat.tsx",
+      "frontend/src/app/generative-ui/json-render/demo-chat/page.tsx",
+    ],
+  },
+  {
+    id: "hashbrown",
+    path: "/generative-ui/hashbrown",
+    title: "Hashbrown",
+    docPath: "/generative-ui/hashbrown",
+    summary: "ADK JS page: chat.tsx slot + 3-line renderer excerpt only; HashBrownDashboard, the renderer, the UI kit and the agent prompt are not shown. Demo: plain chat on my_agent.",
+    folder: DECL,
+    hasDemo: true,
+    files: [
+      "frontend/src/app/generative-ui/hashbrown/_doc/chat.tsx",
+      "frontend/src/app/generative-ui/hashbrown/_doc/hashbrown-renderer.tsx",
+      "frontend/src/app/generative-ui/hashbrown/demo-chat/page.tsx",
+    ],
+  },
+  {
+    id: "mcp-apps",
+    path: "/generative-ui/mcp-apps",
+    title: "MCP Apps",
+    docPath: "/generative-ui/mcp-apps",
+    summary: "The page's Intelligence runtime with mcpApps (Excalidraw) on the Quickstart's ADK agent; plain <CopilotChat />.",
+    folder: OPEN,
+    hasDemo: true,
+    nestedProvider: true,
+    files: [
+      "frontend/src/app/api/copilotkit-mcp-apps/[[...slug]]/route.ts",
+      "frontend/src/app/generative-ui/mcp-apps/demo-chat/page.tsx",
+    ],
+  },
+  {
+    id: "open-generative-ui",
+    path: "/generative-ui/open-generative-ui",
+    title: "Open Generative UI",
+    docPath: "/generative-ui/open-generative-ui",
+    summary: "Quickstart runtime + openGenerativeUI: { agents: [\"my_agent\"] } (runtime code empty on the ADK JS page) + plain <CopilotChat />.",
+    folder: OPEN,
+    hasDemo: true,
+    nestedProvider: true,
+    files: [
+      "frontend/src/app/api/copilotkit-ogui/[[...slug]]/route.ts",
+      "frontend/src/app/generative-ui/open-generative-ui/demo-chat/page.tsx",
+      "frontend/src/app/generative-ui/open-generative-ui/_doc/sandbox-functions.ts",
     ],
   },
 ];

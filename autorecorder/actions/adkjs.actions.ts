@@ -577,6 +577,13 @@ async function waitForQuiet(page: Page, quietMs: number, maxMs: number): Promise
     await sleep(1000);
   }
 }
+/** Wait until the chat's Stop button (shown while a run is active) is gone; false on timeout. */
+async function waitForStopGone(page: Page, maxMs: number): Promise<boolean> {
+  const stop = page.locator('button[aria-label="Stop"]');
+  await stop.first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+  return stop.first().waitFor({ state: 'hidden', timeout: maxMs }).then(() => true, () => false);
+}
+
 // #34: on 1.85.0 the renderer fails with "A2UI render error: Cannot read properties of undefined
 // (reading 'map')"; older runs showed "Unable to display Card ...". Either one is
 // the failure.
@@ -584,7 +591,10 @@ const UNABLE_RE = /Unable to display|A2UI render error/i;
 
 /** Dynamic Schema A2UI: the generated surface must render without A2UI render errors. */
 const a2uiDynamicTake: PageActionHandler = async (page, config, _root, ctx) => {
-  const done = await sendAndAwaitRun(page, config.prompt, 180000);
+  let done = await sendAndAwaitRun(page, config.prompt, 180000);
+  // On an Intelligence runtime the POST ends at once and the events come over the socket: also
+  // wait for the chat's Stop button to go away (the run really ended).
+  done = (await waitForStopGone(page, 240000)) && done;
   // The surface finishes rendering after the stream closes: wait until the chat stops changing.
   await waitForQuiet(page, 8000, 60000);
   const errs = page.getByText(UNABLE_RE);
@@ -646,6 +656,30 @@ const openGenUiTake: PageActionHandler = async (page, config, _root, ctx) => {
   await sleep(5000);
 };
 export const runOpenGenUiAction: PageActionHandler = openGenUiTake;
+
+/**
+ * Iframe pages on an Intelligence runtime (MCP Apps, Open Generative UI): the run's POST returns
+ * at once and the events arrive over the realtime socket, so the run-end watch fires early and
+ * nothing changes on screen while the model writes a long tool call (the Excalidraw elements take
+ * over a minute). Wait for the widget iframe itself (max 4 min), then let it paint.
+ */
+const iframeTake: PageActionHandler = async (page, config, _root, ctx) => {
+  await sendAndAwaitRun(page, config.prompt, 60000);
+  const frame = page.locator('iframe').last();
+  const hasFrame = await frame.waitFor({ state: 'visible', timeout: 240000 }).then(() => true).catch(() => false);
+  if (hasFrame) {
+    await waitForStopGone(page, 180000);
+    await waitForQuiet(page, 8000, 60000);
+    await sleep(10000);
+    await glideTo(page, frame, 2500);
+    await idleNudge(page);
+  }
+  void checkpoint('surface', 'widget iframe rendered', async () => (hasFrame ? 'iframe visible' : null));
+  // No reply checkpoint: an MCP Apps run can end on the widget with no assistant text.
+  if (!hasFrame) ctx.fail('No widget iframe on screen after 4 min.');
+  await sleep(5000);
+};
+export const runIframeAction: PageActionHandler = iframeTake;
 
 // ---------------------------------------------------------------------------------------------
 // Render agent state in your app (#1): the doc's page (provider with no agent, Canvas calls

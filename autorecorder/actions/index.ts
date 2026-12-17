@@ -13,6 +13,7 @@ import {
   runFrontendToolsAction,
   runGenuiAction,
   runHeadlessThreadsAction,
+  runIframeAction,
   runKeyboardSendAction,
   runMultimodalAttachmentsAction,
   runOpenGenUiAction,
@@ -43,6 +44,11 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'genui-transports': runKeyboardSendAction,
   'genui-markdown-mode': runKeyboardSendAction,
   'genui-from-a2ui': runKeyboardSendAction,
+  // A2UI / MCP Apps / Open Generative UI: the reply can be a surface or an iframe alone
+  'a2ui-dynamic': runA2uiDynamicAction, // the A2UI surface must render without render errors
+  'a2ui-fixed': runKeyboardSendAction,
+  'mcp-apps': runIframeAction, // waits (up to 4 min) for the widget iframe
+  'open-generative-ui': runIframeAction,
 };
 
 export async function executePageAction(

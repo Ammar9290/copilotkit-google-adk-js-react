@@ -240,7 +240,7 @@ async function showErrorBanner(page: Page): Promise<void> {
  * path. On these full-height chat pages the recorder's send never reached the runtime (no user
  * message appeared), while type + Enter works on the same page. Then wait for the reply as usual.
  */
-const RENDERS_SURFACE = (id: string) => /^components/.test(id);
+const RENDERS_SURFACE = (id: string) => /^(components|genui-)/.test(id); // genui-*: the Components and surfaces pages
 const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
   const { getAssistantMessageCount } = await import('../core/actions');
   const input = page.locator('textarea:visible, [contenteditable="true"]:visible').first();

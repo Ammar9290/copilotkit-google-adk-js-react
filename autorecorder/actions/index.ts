@@ -33,6 +33,16 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'tool-rendering': runKeyboardSendAction, // the reply can be the weather card alone
   'state-rendering': runKeyboardSendAction,
   'tool-based': runKeyboardSendAction,
+  // Components and surfaces: the reply can be a surface alone (a surface counts as the reply)
+  'genui-components': runKeyboardSendAction,
+  'genui-surfaces': runKeyboardSendAction,
+  'genui-catalogs': runKeyboardSendAction,
+  'genui-standard-catalog': runKeyboardSendAction,
+  'genui-state-and-actions': runKeyboardSendAction,
+  'genui-theming': runKeyboardSendAction,
+  'genui-transports': runKeyboardSendAction,
+  'genui-markdown-mode': runKeyboardSendAction,
+  'genui-from-a2ui': runKeyboardSendAction,
 };
 
 export async function executePageAction(

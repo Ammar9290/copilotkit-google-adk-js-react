@@ -20,10 +20,12 @@ const agent = new Agent({
 
 import { agents as basicsAgents } from "./groups/basics"; // ADDED: HARNESS: Basics pages' agent ids
 import { agents as genuiAgents } from "./groups/genui"; // ADDED: HARNESS: Generative UI pages' agent ids
+import { agents as genuiDeclarativeAgents } from "./groups/genui-declarative"; // ADDED: HARNESS: Components and surfaces evidence agent
 
 export const agents = {
   ...basicsAgents, // CHANGED: HARNESS: Basics pages' agents (groups/basics.ts)
   ...genuiAgents, // CHANGED: HARNESS: Generative UI pages' agents (groups/genui.ts)
+  ...genuiDeclarativeAgents, // CHANGED: HARNESS: Components and surfaces evidence agent (groups/genui-declarative.ts)
   my_agent: new ADKJSAgent({
     appName: "demo_app",
     agent,
